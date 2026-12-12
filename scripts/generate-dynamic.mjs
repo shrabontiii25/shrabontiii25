@@ -380,8 +380,11 @@ function updateReadme(html) {
   const file = new URL("README.md", ROOT);
   const src = fs.readFileSync(file, "utf8");
   const re = /<!-- PROJECTS:START -->[\s\S]*?<!-- PROJECTS:END -->/;
-  if (!re.test(src)) throw new Error("README.md is missing the <!-- PROJECTS:START --> ... <!-- PROJECTS:END --> markers");
-  fs.writeFileSync(file, src.replace(re, () => `<!-- PROJECTS:START -->\n${html}\n<!-- PROJECTS:END -->`));
+  const block = `<!-- PROJECTS:START -->\n${html}\n<!-- PROJECTS:END -->`;
+  if (re.test(src)) return fs.writeFileSync(file, src.replace(re, () => block));
+  // No markers yet (e.g. an older README): add the section at the end instead of failing.
+  console.warn("README.md has no PROJECTS markers - adding the projects section at the end.");
+  fs.writeFileSync(file, src.replace(/\s*$/, "\n\n") + block + "\n");
 }
 
 // ============================================================================
