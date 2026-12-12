@@ -1,10 +1,7 @@
 <p align="center">
-  <img src="./assets/profile-card.svg" alt="Shrabonti - Software Engineer" width="900" />
-</p>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/shrabonti-m-134632302"><img src="https://img.shields.io/badge/LinkedIn-0b1a14?style=for-the-badge&logo=linkedin&logoColor=22d3ee" alt="LinkedIn" /></a>
-  <a href="mailto:shrabonti1506@gmail.com"><img src="https://img.shields.io/badge/Email-0b1a14?style=for-the-badge&logo=gmail&logoColor=22d3ee" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/shrabonti-m-134632302">
+    <img src="./assets/profile-card.svg" alt="Shrabonti - Software Engineer. LinkedIn: in/shrabonti-m-134632302, email: shrabonti1506@gmail.com" width="900" />
+  </a>
 </p>
 
 <p align="center">
