@@ -24,17 +24,9 @@
       .chipt { font-size: 12px; letter-spacing: 0.4px; fill: #d7fbe9; }
       @keyframes blinkc { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
       @keyframes sweep  { from { transform: translateY(-80px) } to { transform: translateY(104px) } }
-      @keyframes drawin { from { stroke-dashoffset: 160 } to { stroke-dashoffset: 0 } }
-      @keyframes travel { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -1000 } }
-      @keyframes edgeglow { 0%,100% { stroke-opacity: .35 } 50% { stroke-opacity: .8 } }
       .cursor { animation: blinkc 1.1s steps(1) infinite; }
       .dot    { animation: blinkc 1.6s steps(1) infinite; }
       .beam   { animation: sweep 3.5s ease-in-out 0.3s 1 both; }
-      .corner { stroke-dasharray: 160; animation: drawin 1.2s ease-out both; }
-      .edge   { animation: edgeglow 4s ease-in-out infinite; }
-      .runA   { stroke-dasharray: 130 870; animation: travel 8s linear infinite; }
-      .runAt  { stroke-dasharray: 260 740; animation: travel 8s linear infinite; }
-      .chip   { animation: edgeglow 3.5s ease-in-out infinite; }
     </style>
   </defs>
 
@@ -45,17 +37,15 @@
     <rect class="beam" x="0" y="0" width="900" height="80" fill="url(#beam)"/>
   </g>
 
-  <path class="edge" d="M0 0H874L900 26V84H26L0 58Z" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
-  <path class="runAt" d="M0 0H874L900 26V84H26L0 58Z" pathLength="1000" fill="none" stroke="#00ff9c" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
-  <path class="runA" d="M0 0H874L900 26V84H26L0 58Z" pathLength="1000" fill="none" stroke="#00ff9c" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M0 0H874L900 26V84H26L0 58Z" fill="none" stroke="url(#edge)" stroke-opacity="0.6" stroke-width="1.5"/>
   <g stroke="#00ff9c" stroke-width="3" stroke-linecap="round">
     <path d="M872 1.5L898.5 28"/><path d="M1.5 56L28 82.5"/>
   </g>
   <rect x="64" y="0" width="86" height="3" fill="#00ff9c"/>
   <rect x="750" y="81" width="86" height="3" fill="#00ff9c"/>
   <g stroke="#12c97f" stroke-width="2" fill="none">
-    <path class="corner" d="M14 38V14H38"/>
-    <path class="corner" d="M862 70H886V46"/>
+    <path d="M14 38V14H38"/>
+    <path d="M862 70H886V46"/>
   </g>
   <clipPath id="tw4"><rect x="44" y="35.5" width="0" height="22.5">
       <animate attributeName="width" values="0;10;20;30;40;50;60;70;80;90;100;110;120;130;140;150;160;170;180;190;200;210;220;230;240;250;260;270;280;290;300;310;320;330;340;350;360;370;380;390;400;410;420;430;452" calcMode="discrete" begin="0.2s" dur="1.76s" fill="freeze"/>
