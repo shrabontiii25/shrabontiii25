@@ -179,7 +179,6 @@ function render() {
     <clipPath id="card"><path d="${card}"/></clipPath>
     <path id="ringpath" d="M${cx} ${cy - ringTextR}A${ringTextR} ${ringTextR} 0 1 1 ${cx - 0.01} ${cy - ringTextR}"/>
 
-    <image id="av" x="${(cx - 184 * S).toFixed(2)}" y="${(cy - 184 * S).toFixed(2)}" width="${(368 * S).toFixed(2)}" height="${(368 * S).toFixed(2)}" href="data:image/jpeg;base64,${AVATAR}"/>
 
     <filter id="glowText" x="-20%" y="-40%" width="140%" height="180%">
       <feGaussianBlur stdDeviation="3" result="b"/>
@@ -311,7 +310,7 @@ function render() {
   <!-- avatar (full image, nothing cropped) -->
   <circle cx="${cx}" cy="${cy}" r="${RA + 2}" fill="#04100b"/>
   <g clip-path="url(#avclip)">
-    <use href="#av"/>
+    <image x="${(cx - 184 * S).toFixed(2)}" y="${(cy - 184 * S).toFixed(2)}" width="${(368 * S).toFixed(2)}" height="${(368 * S).toFixed(2)}" href="data:image/jpeg;base64,${AVATAR}"/>
     ${lids}
   </g>
   <circle cx="${cx}" cy="${cy}" r="${RA + 1.5}" fill="none" stroke="${C.green}" stroke-opacity="0.85" stroke-width="1.5"/>
@@ -320,7 +319,123 @@ function render() {
 `;
 }
 
+// ---------- tech stack card ----------
+const STACK = [
+  ["languages", ["Python", "JavaScript", "TypeScript", "Java", "SQL"]],
+  ["frontend", ["React", "HTML/CSS", "Tailwind"]],
+  ["backend", ["Node.js", "Express", "FastAPI"]],
+  ["databases", ["PostgreSQL", "MongoDB"]],
+  ["tools", ["Git", "Docker", "Linux", "GitHub Actions", "VS Code"]],
+];
+
+function renderStack() {
+  const W = 900, ROW0 = 90, ROWH = 46, CH = 28;
+  const H = ROW0 + STACK.length * ROWH + 64;
+  const card = `M0 0H874L900 26V${H}H26L0 ${H - 26}Z`;
+  const cw = 7.8, k = 7, CX0 = 200;
+  const total = STACK.reduce((n, [, items]) => n + items.length, 0);
+
+  let rows = "";
+  STACK.forEach(([label, items], r) => {
+    const y = ROW0 + r * ROWH;
+    const start = 1.0 + r * 0.7;
+    rows += typed("> " + label, 48, y + 19, "prompt", start, 0.05, 13, 1);
+    let x = CX0, n = 0;
+    for (const item of items) {
+      const w = Math.ceil(34 + [...item].length * cw);
+      const b = (start + 0.45 + n * 0.1).toFixed(2);
+      rows += `
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${b}s" dur="0.3s" fill="freeze"/>
+    <polygon points="${x},${y} ${x + w - k},${y} ${x + w},${y + k} ${x + w},${y + CH} ${x + k},${y + CH} ${x},${y + CH - k}" fill="#07150e" stroke="${C.green}" stroke-opacity="0.45" class="chip"/>
+    <rect x="${x + 11}" y="${y + CH / 2 - 2.5}" width="5" height="5" fill="${C.green}"/>
+    <text x="${x + 23}" y="${y + 18.5}" class="chipt">${esc(item)}</text>
+  </g>`;
+      x += w + 10;
+      n++;
+    }
+  });
+
+  const prompt = `root@${USER}:~$`;
+  const promptW = [...prompt].length * (11 * 0.6 + 2);
+  const endT = 1.0 + STACK.length * 0.7 + 0.8;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tech stack: ${esc(STACK.map(([l, i]) => l + ": " + i.join(", ")).join("; "))}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020806"/><stop offset="0.6" stop-color="#04110b"/><stop offset="1" stop-color="#06170f"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${C.cyan}" stop-opacity="0"/><stop offset="0.5" stop-color="${C.cyan}" stop-opacity="0.12"/><stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${C.green}"/><stop offset="0.55" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.blue}"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${C.cyan}" stroke-opacity="0.05"/></pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" fill-opacity="0.28"/></pattern>
+    <clipPath id="card"><path d="${card}"/></clipPath>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      text { font-family: 'SF Mono','Fira Code',Consolas,'Courier New',monospace; }
+      .tiny  { font-size: 11px; letter-spacing: 2px; fill: #4f7a68; }
+      .prompt{ font-size: 13px; letter-spacing: 1px; fill: ${C.green}; }
+      .head  { font-size: 15px; letter-spacing: 1px; fill: ${C.green}; }
+      .chipt { font-size: 12px; letter-spacing: 0.4px; fill: ${C.ink}; }
+      @keyframes blinkc { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
+      @keyframes sweep  { from { transform: translateY(-80px) } to { transform: translateY(${H + 20}px) } }
+      @keyframes drawin { from { stroke-dashoffset: 160 } to { stroke-dashoffset: 0 } }
+      @keyframes travel { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -1000 } }
+      @keyframes edgeglow { 0%,100% { stroke-opacity: .35 } 50% { stroke-opacity: .8 } }
+      .cursor { animation: blinkc 1.1s steps(1) infinite; }
+      .dot    { animation: blinkc 1.6s steps(1) infinite; }
+      .beam   { animation: sweep 3.5s ease-in-out 0.3s 1 both; }
+      .corner { stroke-dasharray: 160; animation: drawin 1.2s ease-out both; }
+      .edge   { animation: edgeglow 4s ease-in-out infinite; }
+      .runA   { stroke-dasharray: 130 870; animation: travel 8s linear infinite; }
+      .runAt  { stroke-dasharray: 260 740; animation: travel 8s linear infinite; }
+      .chip   { animation: edgeglow 3.5s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="${W}" height="${H}" fill="url(#bg)"/>
+    <rect width="${W}" height="${H}" fill="url(#grid)"/>
+    <rect width="${W}" height="${H}" fill="url(#scan)" opacity="0.5"/>
+    <rect class="beam" x="0" y="0" width="${W}" height="80" fill="url(#beam)"/>
+  </g>
+
+  <path class="edge" d="${card}" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  <path class="runAt" d="${card}" pathLength="1000" fill="none" stroke="${C.green}" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
+  <path class="runA" d="${card}" pathLength="1000" fill="none" stroke="${C.green}" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+  <g stroke="${C.green}" stroke-width="3" stroke-linecap="round">
+    <path d="M872 1.5L898.5 28"/><path d="M1.5 ${H - 28}L28 ${H - 1.5}"/>
+  </g>
+  <rect x="64" y="0" width="86" height="3" fill="${C.green}"/>
+  <rect x="750" y="${H - 3}" width="86" height="3" fill="${C.green}"/>
+  <g stroke="${C.cyan}" stroke-width="2" fill="none">
+    <path class="corner" d="M14 38V14H38"/>
+    <path class="corner" d="M862 ${H - 14}H886V${H - 38}"/>
+  </g>
+
+  ${typed(`root@${USER}:~$ cat ~/stack.txt`, 48, 52, "head", 0.2, 0.04, 15, 1)}
+  ${rows}
+
+  <line x1="48" y1="${H - 62}" x2="852" y2="${H - 62}" stroke="${C.green}" stroke-opacity="0.2"/>
+  ${typed(prompt, 48, H - 24, "tiny", endT, 0.04, 11, 2)}
+  <g opacity="0"><set attributeName="opacity" to="1" begin="${(endT + 0.7).toFixed(2)}s" fill="freeze"/>
+    <rect class="cursor" x="${Math.round(48 + promptW + 6)}" y="${H - 35}" width="9" height="14" fill="${C.green}"/>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${endT}s" dur="0.6s" fill="freeze"/>
+    <circle class="dot" cx="${Math.round(852 - `${total} MODULES  [ LOADED ]`.length * 8.6 - 14)}" cy="${H - 28}" r="4" fill="${C.green}"/>
+    <text x="852" y="${H - 24}" text-anchor="end" class="tiny"><tspan fill="${C.green}">${total} MODULES</tspan>  [ LOADED ]</text>
+  </g>
+</svg>
+`;
+}
+
 const out = new URL("../assets/profile-card.svg", import.meta.url);
 fs.mkdirSync(new URL("../assets/", import.meta.url), { recursive: true });
 fs.writeFileSync(out, render());
-console.log("Wrote assets/profile-card.svg");
+fs.writeFileSync(new URL("../assets/stack-card.svg", import.meta.url), renderStack());
+console.log("Wrote assets/profile-card.svg and assets/stack-card.svg");
