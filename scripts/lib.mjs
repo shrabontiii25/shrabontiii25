@@ -65,17 +65,9 @@ export function frame({ H, label, body, footer }) {
       .chipt { font-size: 12px; letter-spacing: 0.4px; fill: ${C.ink}; }
       @keyframes blinkc { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
       @keyframes sweep  { from { transform: translateY(-80px) } to { transform: translateY(${H + 20}px) } }
-      @keyframes drawin { from { stroke-dashoffset: 160 } to { stroke-dashoffset: 0 } }
-      @keyframes travel { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -1000 } }
-      @keyframes edgeglow { 0%,100% { stroke-opacity: .35 } 50% { stroke-opacity: .8 } }
       .cursor { animation: blinkc 1.1s steps(1) infinite; }
       .dot    { animation: blinkc 1.6s steps(1) infinite; }
       .beam   { animation: sweep 3.5s ease-in-out 0.3s 1 both; }
-      .corner { stroke-dasharray: 160; animation: drawin 1.2s ease-out both; }
-      .edge   { animation: edgeglow 4s ease-in-out infinite; }
-      .runA   { stroke-dasharray: 130 870; animation: travel 8s linear infinite; }
-      .runAt  { stroke-dasharray: 260 740; animation: travel 8s linear infinite; }
-      .chip   { animation: edgeglow 3.5s ease-in-out infinite; }
     </style>
   </defs>
 
@@ -86,17 +78,15 @@ export function frame({ H, label, body, footer }) {
     <rect class="beam" x="0" y="0" width="${W}" height="80" fill="url(#beam)"/>
   </g>
 
-  <path class="edge" d="${card}" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
-  <path class="runAt" d="${card}" pathLength="1000" fill="none" stroke="${C.green}" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
-  <path class="runA" d="${card}" pathLength="1000" fill="none" stroke="${C.green}" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="${card}" fill="none" stroke="url(#edge)" stroke-opacity="0.6" stroke-width="1.5"/>
   <g stroke="${C.green}" stroke-width="3" stroke-linecap="round">
     <path d="M872 1.5L898.5 28"/><path d="M1.5 ${H - 28}L28 ${H - 1.5}"/>
   </g>
   <rect x="64" y="0" width="86" height="3" fill="${C.green}"/>
   <rect x="750" y="${H - 3}" width="86" height="3" fill="${C.green}"/>
   <g stroke="${C.cyan}" stroke-width="2" fill="none">
-    <path class="corner" d="M14 38V14H38"/>
-    <path class="corner" d="M862 ${H - 14}H886V${H - 38}"/>
+    <path d="M14 38V14H38"/>
+    <path d="M862 ${H - 14}H886V${H - 38}"/>
   </g>
 ${body}
 ${footer}
