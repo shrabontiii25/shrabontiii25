@@ -13,4 +13,5 @@
 </p>
 
 <!-- PROJECTS:START -->
+<p align="center"><i>Pin some repositories on your GitHub profile and they will show up here.</i></p>
 <!-- PROJECTS:END -->
