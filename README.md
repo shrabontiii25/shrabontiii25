@@ -5,7 +5,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/stack-card.svg" alt="Tech stack: Python, JavaScript, TypeScript, Java, SQL, React, HTML/CSS, Tailwind, Node.js, Express, FastAPI, PostgreSQL, MongoDB, Git, Docker, Linux, GitHub Actions, VS Code" width="900" />
+  <img src="./assets/stack-card.svg" alt="Tech stack: Python, JavaScript, TypeScript, Java, SQL, React, Next.js, Angular, HTML/CSS, Tailwind CSS, Node.js, NestJS, Express, FastAPI, REST APIs, PostgreSQL, MongoDB, Redis, Docker, AWS, Linux, GitHub Actions, Git, VS Code, Pytest, Jest, CI/CD" width="900" />
+</p>
+
+<p align="center">
+  <img src="./assets/projects-card.svg" alt="Projects: a game built with JavaScript and a game built with Haskell. More in progress." width="900" />
 </p>
 
 <p align="center">
