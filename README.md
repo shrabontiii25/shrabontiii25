@@ -1,7 +1,11 @@
 <p align="center">
-  <a href="https://www.linkedin.com/in/shrabonti-m-134632302">
-    <img src="./assets/profile-card.svg" alt="Shrabonti - Software Engineer. LinkedIn: in/shrabonti-m-134632302, email: shrabonti1506@gmail.com" width="900" />
-  </a>
+  <img src="./assets/profile-card.svg" alt="Shrabonti - Software Engineer, CS student at Monash University, Malaysia" width="900" />
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/shrabonti-m-134632302"><img src="./assets/contact-linkedin.svg" alt="LinkedIn: in/shrabonti-m-134632302" /></a>
+  &nbsp;
+  <a href="mailto:shrabonti1506@gmail.com"><img src="./assets/contact-email.svg" alt="Email: shrabonti1506@gmail.com" /></a>
 </p>
 
 <p align="center">
@@ -13,12 +17,10 @@
   <img src="./assets/projects-header.svg" alt="Projects: pinned repositories" width="900" />
 </p>
 
-<table align="center" width="100%">
-  <tr>
-    <td width="50%" align="center"><a href="https://github.com/shrabontiii25/Flipocalypse"><img src="./assets/projects/Flipocalypse.svg" alt="Flipocalypse - An extended version of a university assignment project, developed into a standalone memory-matching game." width="100%" /></a></td>
-    <td width="50%" align="center"><a href="https://github.com/shrabontiii25/Syntaxia"><img src="./assets/projects/Syntaxia.svg" alt="Syntaxia" width="100%" /></a></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/shrabontiii25/Flipocalypse"><img src="./assets/projects/Flipocalypse.svg" alt="Flipocalypse - An extended version of a university assignment project, developed into a standalone memory-matching game." width="49%" /></a>
+  <a href="https://github.com/shrabontiii25/Syntaxia"><img src="./assets/projects/Syntaxia.svg" alt="Syntaxia" width="49%" /></a>
+</p>
 <!-- PROJECTS:END -->
 
 <p align="center">
