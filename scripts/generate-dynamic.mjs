@@ -47,15 +47,36 @@ async function gql(query) {
   return json.data;
 }
 
+// fetch full details for a list of "owner/name" strings
+async function fetchRepos(list) {
+  const q = list.map((r, i) => {
+    const [o, n] = r.split("/");
+    return `r${i}: repository(owner: ${JSON.stringify(o)}, name: ${JSON.stringify(n)}) { ${REPO_FIELDS} }`;
+  }).join("\n");
+  const d = await gql(`{ ${q} }`);
+  const found = list.map((_, i) => d[`r${i}`]).filter(Boolean);
+  if (found.length < list.length) console.warn(`  ! only ${found.length}/${list.length} repos were readable with this token`);
+  return found;
+}
+
+// Fallback: the Actions token sometimes gets an empty pinnedItems list back, so read the pins
+// off the public profile page instead (same repos, same order as on your profile).
+async function scrapePinned() {
+  try {
+    const res = await fetch(`https://github.com/${USER}`, { headers: { "User-Agent": "profile-readme-generator" }, signal: AbortSignal.timeout(20000) });
+    if (!res.ok) return [];
+    const html = await res.text();
+    const start = html.indexOf("js-pinned-items-reorder-container");
+    if (start < 0) return [];
+    const end = html.indexOf("js-yearly-contributions", start);
+    const seg = html.slice(start, end > start ? end : start + 80000);
+    const names = [...seg.matchAll(/<a[^>]*href="\/([^\/"?#]+)\/([^\/"?#]+)"[^>]*>\s*<span[^>]*class="repo"/g)].map((m) => `${m[1]}/${m[2]}`);
+    return [...new Set(names)];
+  } catch (e) { console.warn(`  ! profile page fetch failed (${e.message})`); return []; }
+}
+
 async function fetchData() {
   const login = JSON.stringify(USER);
-  const pinned = REPOS.length
-    ? REPOS.map((r, i) => {
-        const [o, n] = r.split("/");
-        return `r${i}: repository(owner: ${JSON.stringify(o)}, name: ${JSON.stringify(n)}) { ${REPO_FIELDS} }`;
-      }).join("\n")
-    : `user(login: ${login}) { pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { ${REPO_FIELDS} } } } }`;
-
   const data = await gql(`{
     cal: user(login: ${login}) {
       contributionsCollection { contributionCalendar {
@@ -63,10 +84,21 @@ async function fetchData() {
         weeks { contributionDays { date weekday contributionCount contributionLevel } }
       } }
     }
-    ${pinned}
+    pinned: user(login: ${login}) { pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { ${REPO_FIELDS} } } } }
   }`);
 
-  const repos = REPOS.length ? REPOS.map((_, i) => data[`r${i}`]).filter(Boolean) : data.user.pinnedItems.nodes.filter(Boolean);
+  let repos;
+  if (REPOS.length) {
+    repos = await fetchRepos(REPOS);
+  } else {
+    repos = data.pinned.pinnedItems.nodes.filter(Boolean);
+    console.log(`pinnedItems returned ${repos.length} repos`);
+    if (!repos.length) {
+      const names = await scrapePinned();
+      console.log(`profile page lists ${names.length} pinned repos${names.length ? ": " + names.join(", ") : ""}`);
+      if (names.length) repos = await fetchRepos(names.slice(0, MAX_PROJECTS));
+    }
+  }
   return { calendar: data.cal.contributionsCollection.contributionCalendar, repos: repos.slice(0, MAX_PROJECTS) };
 }
 
