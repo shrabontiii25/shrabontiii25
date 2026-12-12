@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="384" viewBox="0 0 900 384" role="img" aria-label="Tech stack: languages: Python, JavaScript, TypeScript, Java, SQL; frontend: React, HTML/CSS, Tailwind; backend: Node.js, Express, FastAPI; databases: PostgreSQL, MongoDB; tools: Git, Docker, Linux, GitHub Actions, VS Code" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="modules: languages: Python, JavaScript, TypeScript, Java, SQL; frontend: React, Next.js, Angular, HTML/CSS, Tailwind CSS; backend: Node.js, NestJS, Express, FastAPI, REST APIs; data: PostgreSQL, MongoDB, Redis; infrastructure: Docker, AWS, Linux, GitHub Actions; engineering: Git, VS Code, Pytest, Jest, CI/CD" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#020806"/><stop offset="0.6" stop-color="#04110b"/><stop offset="1" stop-color="#06170f"/>
@@ -11,7 +11,7 @@
     </linearGradient>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#12c97f" stroke-opacity="0.05"/></pattern>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" fill-opacity="0.28"/></pattern>
-    <clipPath id="card"><path d="M0 0H874L900 26V384H26L0 358Z"/></clipPath>
+    <clipPath id="card"><path d="M0 0H874L900 26V430H26L0 404Z"/></clipPath>
     <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
@@ -20,9 +20,10 @@
       .tiny  { font-size: 11px; letter-spacing: 2px; fill: #4f7a68; }
       .prompt{ font-size: 13px; letter-spacing: 1px; fill: #00ff9c; }
       .head  { font-size: 15px; letter-spacing: 1px; fill: #00ff9c; }
+      .desc  { font-size: 13px; fill: #12c97f; }
       .chipt { font-size: 12px; letter-spacing: 0.4px; fill: #d7fbe9; }
       @keyframes blinkc { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
-      @keyframes sweep  { from { transform: translateY(-80px) } to { transform: translateY(404px) } }
+      @keyframes sweep  { from { transform: translateY(-80px) } to { transform: translateY(450px) } }
       @keyframes drawin { from { stroke-dashoffset: 160 } to { stroke-dashoffset: 0 } }
       @keyframes travel { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -1000 } }
       @keyframes edgeglow { 0%,100% { stroke-opacity: .35 } 50% { stroke-opacity: .8 } }
@@ -38,146 +39,192 @@
   </defs>
 
   <g clip-path="url(#card)">
-    <rect width="900" height="384" fill="url(#bg)"/>
-    <rect width="900" height="384" fill="url(#grid)"/>
-    <rect width="900" height="384" fill="url(#scan)" opacity="0.5"/>
+    <rect width="900" height="430" fill="url(#bg)"/>
+    <rect width="900" height="430" fill="url(#grid)"/>
+    <rect width="900" height="430" fill="url(#scan)" opacity="0.5"/>
     <rect class="beam" x="0" y="0" width="900" height="80" fill="url(#beam)"/>
   </g>
 
-  <path class="edge" d="M0 0H874L900 26V384H26L0 358Z" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
-  <path class="runAt" d="M0 0H874L900 26V384H26L0 358Z" pathLength="1000" fill="none" stroke="#00ff9c" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
-  <path class="runA" d="M0 0H874L900 26V384H26L0 358Z" pathLength="1000" fill="none" stroke="#00ff9c" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+  <path class="edge" d="M0 0H874L900 26V430H26L0 404Z" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  <path class="runAt" d="M0 0H874L900 26V430H26L0 404Z" pathLength="1000" fill="none" stroke="#00ff9c" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
+  <path class="runA" d="M0 0H874L900 26V430H26L0 404Z" pathLength="1000" fill="none" stroke="#00ff9c" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
   <g stroke="#00ff9c" stroke-width="3" stroke-linecap="round">
-    <path d="M872 1.5L898.5 28"/><path d="M1.5 356L28 382.5"/>
+    <path d="M872 1.5L898.5 28"/><path d="M1.5 402L28 428.5"/>
   </g>
   <rect x="64" y="0" width="86" height="3" fill="#00ff9c"/>
-  <rect x="750" y="381" width="86" height="3" fill="#00ff9c"/>
+  <rect x="750" y="427" width="86" height="3" fill="#00ff9c"/>
   <g stroke="#12c97f" stroke-width="2" fill="none">
     <path class="corner" d="M14 38V14H38"/>
-    <path class="corner" d="M862 370H886V346"/>
+    <path class="corner" d="M862 416H886V392"/>
   </g>
-
-  <clipPath id="tw11"><rect x="44" y="35.5" width="0" height="22.5">
+  <clipPath id="tw12"><rect x="44" y="35.5" width="0" height="22.5">
       <animate attributeName="width" values="0;10;20;30;40;50;60;70;80;90;100;110;120;130;140;150;160;170;180;190;200;210;220;230;240;250;260;270;280;290;300;310;320;330;340;350;360;382" calcMode="discrete" begin="0.2s" dur="1.48s" fill="freeze"/>
     </rect></clipPath>
-  <text x="48" y="52" class="head" clip-path="url(#tw11)" >root@shrabontiii25:~$ cat ~/stack.txt</text>
-  <clipPath id="tw6"><rect x="44" y="94.7" width="0" height="19.5">
+  <text x="48" y="52" class="head" clip-path="url(#tw12)" >root@shrabontiii25:~$ cat ~/stack.txt</text>
+<clipPath id="tw6"><rect x="44" y="94.7" width="0" height="19.5">
       <animate attributeName="width" values="0;9;18;27;36;44;53;62;71;80;88;109" calcMode="discrete" begin="1s" dur="0.55s" fill="freeze"/>
     </rect></clipPath>
   <text x="48" y="109" class="prompt" clip-path="url(#tw6)" >&gt; languages</text>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.45s" dur="0.3s" fill="freeze"/>
-    <polygon points="200,90 274,90 281,97 281,118 207,118 200,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="211" y="101.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="223" y="108.5" class="chipt">Python</text>
+    <polygon points="220,90 294,90 301,97 301,118 227,118 220,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="231" y="101.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="243" y="108.5" class="chipt">Python</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.55s" dur="0.3s" fill="freeze"/>
-    <polygon points="291,90 396,90 403,97 403,118 298,118 291,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="302" y="101.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="314" y="108.5" class="chipt">JavaScript</text>
+    <polygon points="311,90 416,90 423,97 423,118 318,118 311,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="322" y="101.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="334" y="108.5" class="chipt">JavaScript</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.65s" dur="0.3s" fill="freeze"/>
-    <polygon points="413,90 518,90 525,97 525,118 420,118 413,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="424" y="101.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="436" y="108.5" class="chipt">TypeScript</text>
+    <polygon points="433,90 538,90 545,97 545,118 440,118 433,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="444" y="101.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="456" y="108.5" class="chipt">TypeScript</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.75s" dur="0.3s" fill="freeze"/>
-    <polygon points="535,90 594,90 601,97 601,118 542,118 535,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="546" y="101.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="558" y="108.5" class="chipt">Java</text>
+    <polygon points="555,90 614,90 621,97 621,118 562,118 555,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="566" y="101.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="578" y="108.5" class="chipt">Java</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.85s" dur="0.3s" fill="freeze"/>
-    <polygon points="611,90 662,90 669,97 669,118 618,118 611,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="622" y="101.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="634" y="108.5" class="chipt">SQL</text>
+    <polygon points="631,90 682,90 689,97 689,118 638,118 631,111" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="642" y="101.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="654" y="108.5" class="chipt">SQL</text>
   </g><clipPath id="tw7"><rect x="44" y="140.7" width="0" height="19.5">
       <animate attributeName="width" values="0;9;18;27;36;44;53;62;71;80;100" calcMode="discrete" begin="1.7s" dur="0.50s" fill="freeze"/>
     </rect></clipPath>
   <text x="48" y="155" class="prompt" clip-path="url(#tw7)" >&gt; frontend</text>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.15s" dur="0.3s" fill="freeze"/>
-    <polygon points="200,136 266,136 273,143 273,164 207,164 200,157" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="211" y="147.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="223" y="154.5" class="chipt">React</text>
+    <polygon points="220,136 286,136 293,143 293,164 227,164 220,157" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="231" y="147.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="243" y="154.5" class="chipt">React</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.25s" dur="0.3s" fill="freeze"/>
-    <polygon points="283,136 373,136 380,143 380,164 290,164 283,157" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="294" y="147.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="306" y="154.5" class="chipt">HTML/CSS</text>
+    <polygon points="303,136 385,136 392,143 392,164 310,164 303,157" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="314" y="147.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="326" y="154.5" class="chipt">Next.js</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.35s" dur="0.3s" fill="freeze"/>
-    <polygon points="390,136 480,136 487,143 487,164 397,164 390,157" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="401" y="147.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="413" y="154.5" class="chipt">Tailwind</text>
+    <polygon points="402,136 484,136 491,143 491,164 409,164 402,157" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="413" y="147.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="425" y="154.5" class="chipt">Angular</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.45s" dur="0.3s" fill="freeze"/>
+    <polygon points="501,136 591,136 598,143 598,164 508,164 501,157" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="512" y="147.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="524" y="154.5" class="chipt">HTML/CSS</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.55s" dur="0.3s" fill="freeze"/>
+    <polygon points="608,136 729,136 736,143 736,164 615,164 608,157" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="619" y="147.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="631" y="154.5" class="chipt">Tailwind CSS</text>
   </g><clipPath id="tw8"><rect x="44" y="186.7" width="0" height="19.5">
       <animate attributeName="width" values="0;9;18;27;36;44;53;62;71;92" calcMode="discrete" begin="2.4s" dur="0.45s" fill="freeze"/>
     </rect></clipPath>
   <text x="48" y="201" class="prompt" clip-path="url(#tw8)" >&gt; backend</text>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.85s" dur="0.3s" fill="freeze"/>
-    <polygon points="200,182 282,182 289,189 289,210 207,210 200,203" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="211" y="193.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="223" y="200.5" class="chipt">Node.js</text>
+    <polygon points="220,182 302,182 309,189 309,210 227,210 220,203" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="231" y="193.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="243" y="200.5" class="chipt">Node.js</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.95s" dur="0.3s" fill="freeze"/>
-    <polygon points="299,182 381,182 388,189 388,210 306,210 299,203" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="310" y="193.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="322" y="200.5" class="chipt">Express</text>
+    <polygon points="319,182 393,182 400,189 400,210 326,210 319,203" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="330" y="193.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="342" y="200.5" class="chipt">NestJS</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.05s" dur="0.3s" fill="freeze"/>
-    <polygon points="398,182 480,182 487,189 487,210 405,210 398,203" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="409" y="193.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="421" y="200.5" class="chipt">FastAPI</text>
+    <polygon points="410,182 492,182 499,189 499,210 417,210 410,203" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="421" y="193.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="433" y="200.5" class="chipt">Express</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.15s" dur="0.3s" fill="freeze"/>
+    <polygon points="509,182 591,182 598,189 598,210 516,210 509,203" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="520" y="193.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="532" y="200.5" class="chipt">FastAPI</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.25s" dur="0.3s" fill="freeze"/>
+    <polygon points="608,182 706,182 713,189 713,210 615,210 608,203" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="619" y="193.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="631" y="200.5" class="chipt">REST APIs</text>
   </g><clipPath id="tw9"><rect x="44" y="232.7" width="0" height="19.5">
-      <animate attributeName="width" values="0;9;18;27;36;44;53;62;71;80;88;109" calcMode="discrete" begin="3.0999999999999996s" dur="0.55s" fill="freeze"/>
+      <animate attributeName="width" values="0;9;18;27;36;44;65" calcMode="discrete" begin="3.0999999999999996s" dur="0.30s" fill="freeze"/>
     </rect></clipPath>
-  <text x="48" y="247" class="prompt" clip-path="url(#tw9)" >&gt; databases</text>
+  <text x="48" y="247" class="prompt" clip-path="url(#tw9)" >&gt; data</text>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.55s" dur="0.3s" fill="freeze"/>
-    <polygon points="200,228 305,228 312,235 312,256 207,256 200,249" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="211" y="239.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="223" y="246.5" class="chipt">PostgreSQL</text>
+    <polygon points="220,228 325,228 332,235 332,256 227,256 220,249" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="231" y="239.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="243" y="246.5" class="chipt">PostgreSQL</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.65s" dur="0.3s" fill="freeze"/>
-    <polygon points="322,228 404,228 411,235 411,256 329,256 322,249" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="333" y="239.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="345" y="246.5" class="chipt">MongoDB</text>
+    <polygon points="342,228 424,228 431,235 431,256 349,256 342,249" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="353" y="239.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="365" y="246.5" class="chipt">MongoDB</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.75s" dur="0.3s" fill="freeze"/>
+    <polygon points="441,228 507,228 514,235 514,256 448,256 441,249" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="452" y="239.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="464" y="246.5" class="chipt">Redis</text>
   </g><clipPath id="tw10"><rect x="44" y="278.7" width="0" height="19.5">
-      <animate attributeName="width" values="0;9;18;27;36;44;53;74" calcMode="discrete" begin="3.8s" dur="0.35s" fill="freeze"/>
+      <animate attributeName="width" values="0;9;18;27;36;44;53;62;71;80;88;97;106;115;124;132;153" calcMode="discrete" begin="3.8s" dur="0.80s" fill="freeze"/>
     </rect></clipPath>
-  <text x="48" y="293" class="prompt" clip-path="url(#tw10)" >&gt; tools</text>
+  <text x="48" y="293" class="prompt" clip-path="url(#tw10)" >&gt; infrastructure</text>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.25s" dur="0.3s" fill="freeze"/>
-    <polygon points="200,274 251,274 258,281 258,302 207,302 200,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="211" y="285.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="223" y="292.5" class="chipt">Git</text>
+    <polygon points="220,274 294,274 301,281 301,302 227,302 220,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="231" y="285.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="243" y="292.5" class="chipt">Docker</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.35s" dur="0.3s" fill="freeze"/>
-    <polygon points="268,274 342,274 349,281 349,302 275,302 268,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="279" y="285.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="291" y="292.5" class="chipt">Docker</text>
+    <polygon points="311,274 362,274 369,281 369,302 318,302 311,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="322" y="285.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="334" y="292.5" class="chipt">AWS</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.45s" dur="0.3s" fill="freeze"/>
-    <polygon points="359,274 425,274 432,281 432,302 366,302 359,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="370" y="285.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="382" y="292.5" class="chipt">Linux</text>
+    <polygon points="379,274 445,274 452,281 452,302 386,302 379,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="390" y="285.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="402" y="292.5" class="chipt">Linux</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.55s" dur="0.3s" fill="freeze"/>
-    <polygon points="442,274 579,274 586,281 586,302 449,302 442,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="453" y="285.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="465" y="292.5" class="chipt">GitHub Actions</text>
-  </g>
-  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.65s" dur="0.3s" fill="freeze"/>
-    <polygon points="596,274 678,274 685,281 685,302 603,302 596,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
-    <rect x="607" y="285.5" width="5" height="5" fill="#00ff9c"/>
-    <text x="619" y="292.5" class="chipt">VS Code</text>
-  </g>
-
-  <line x1="48" y1="322" x2="852" y2="322" stroke="#00ff9c" stroke-opacity="0.2"/>
-  <clipPath id="tw12"><rect x="44" y="347.9" width="0" height="16.5">
-      <animate attributeName="width" values="0;9;18;26;35;43;52;61;69;78;86;95;104;112;121;129;138;147;155;164;172;193" calcMode="discrete" begin="5.3s" dur="0.84s" fill="freeze"/>
+    <polygon points="462,274 599,274 606,281 606,302 469,302 462,295" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="473" y="285.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="485" y="292.5" class="chipt">GitHub Actions</text>
+  </g><clipPath id="tw11"><rect x="44" y="324.7" width="0" height="19.5">
+      <animate attributeName="width" values="0;9;18;27;36;44;53;62;71;80;88;97;106;127" calcMode="discrete" begin="4.5s" dur="0.65s" fill="freeze"/>
     </rect></clipPath>
-  <text x="48" y="360" class="tiny" clip-path="url(#tw12)" >root@shrabontiii25:~$</text>
-  <g opacity="0"><set attributeName="opacity" to="1" begin="6.00s" fill="freeze"/>
-    <rect class="cursor" x="235" y="349" width="9" height="14" fill="#00ff9c"/>
+  <text x="48" y="339" class="prompt" clip-path="url(#tw11)" >&gt; engineering</text>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.95s" dur="0.3s" fill="freeze"/>
+    <polygon points="220,320 271,320 278,327 278,348 227,348 220,341" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="231" y="331.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="243" y="338.5" class="chipt">Git</text>
   </g>
-  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.3s" dur="0.6s" fill="freeze"/>
-    <circle class="dot" cx="649" cy="356" r="4" fill="#00ff9c"/>
-    <text x="852" y="360" text-anchor="end" class="tiny"><tspan fill="#00ff9c">18 MODULES</tspan>  [ LOADED ]</text>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.05s" dur="0.3s" fill="freeze"/>
+    <polygon points="288,320 370,320 377,327 377,348 295,348 288,341" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="299" y="331.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="311" y="338.5" class="chipt">VS Code</text>
   </g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplMzFiMzQwZS0yZjYxLTQxYjItODI4NS01YTQxYjI3ZDc1NDcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCzd/xD17a/UNNZhcCG1/E8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjMzU3Zjg0YS04OGFiLTQzYTktODlkZi05N2QzNjc1MDFlZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoP1tEudXqP6HB7hNzBh2Q/wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg+3Q80IrzQoeRp6tIufM3BEYCJNRAoerRPklxjojhoFOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNSbWrAjmuDQO58r22ZQJjkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDpTYRdQ2D/rvdmu3yrhA2GNEEI52zpFurY1WZ9WEXd+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTY9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmUzMWIzNDBlLTJmNjEtNDFiMi04Mjg1LTVhNDFiMjdkNzU0Ny9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdjYWNlMTcwLWE4NDQtNGEyOS05Zjc2LTVjY2ZkMTNlYzU1MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD7dDzQivNCh5Gnq0i58zcERgIk1ECh6tE+SXGOiOGgU6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggyW825cjaDhfw+nxPnxvX8M52Gzhnquc+Kuaf+6Nos0CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTZXyAmXtOu+GxnymDZHNmh4Ix8gbxcYxLzK5DSY29oR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLm6fCnRSaCPZcdlOv8CRVTrlUFTCgn4VHeXO1msBbe/hg5P4xPe0HCAnpmnWkxG2V4FudLSHwr0765vR/QDuJw=</c2pa:manifest></metadata></svg>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.15s" dur="0.3s" fill="freeze"/>
+    <polygon points="387,320 461,320 468,327 468,348 394,348 387,341" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="398" y="331.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="410" y="338.5" class="chipt">Pytest</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.25s" dur="0.3s" fill="freeze"/>
+    <polygon points="478,320 537,320 544,327 544,348 485,348 478,341" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="489" y="331.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="501" y="338.5" class="chipt">Jest</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.35s" dur="0.3s" fill="freeze"/>
+    <polygon points="554,320 620,320 627,327 627,348 561,348 554,341" fill="#07150e" stroke="#00ff9c" stroke-opacity="0.45" class="chip"/>
+    <rect x="565" y="331.5" width="5" height="5" fill="#00ff9c"/>
+    <text x="577" y="338.5" class="chipt">CI/CD</text>
+  </g>
+  <line x1="48" y1="368" x2="852" y2="368" stroke="#00ff9c" stroke-opacity="0.2"/>
+  <clipPath id="tw13"><rect x="44" y="393.9" width="0" height="16.5">
+      <animate attributeName="width" values="0;9;18;26;35;43;52;61;69;78;86;95;104;112;121;129;138;147;155;164;172;193" calcMode="discrete" begin="5.999999999999999s" dur="0.84s" fill="freeze"/>
+    </rect></clipPath>
+  <text x="48" y="406" class="tiny" clip-path="url(#tw13)" >root@shrabontiii25:~$</text>
+  <g opacity="0"><set attributeName="opacity" to="1" begin="6.70s" fill="freeze"/>
+    <rect class="cursor" x="235" y="395" width="9" height="14" fill="#00ff9c"/>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.999999999999999s" dur="0.6s" fill="freeze"/>
+    <circle class="dot" cx="649" cy="402" r="4" fill="#00ff9c"/>
+    <text x="852" y="406" text-anchor="end" class="tiny"><tspan fill="#00ff9c">27 MODULES</tspan>  [ LOADED ]</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2MGIxZWUxMC0wYjE1LTQyNTItYTE5MS00NmYzMGUxMGFkMDEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMjRYO4W+qLQV7am4Fqc7ooAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphNGY3NWY2Ny0yOGY3LTRlNWMtODNmNS1iOWY5MzFiODc1NDVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoIlEPrpyeogIrsl8aGrm47AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggMFjvOiLAu6uGpZ2Xr8HPYjpCqnNJ2LtO5BDmvxnhs5KkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDQQVWvCMAWE/qP5zJ34tUMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMyvYlrZf43qZgNpYeav92X72dXJIDne/+Gs6GKvuXyBZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUVoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjYwYjFlZTEwLTBiMTUtNDI1Mi1hMTkxLTQ2ZjMwZTEwYWQwMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjg2OWY0YjJjLWMwYzgtNGM3OS1hN2I4LWVmMTcyMmMxODI4ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAwWO86IsC7q4alnZevwc9iOkKqc0nYu07kEOa/GeGzkqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggC/E6D/TegqbqS3PeUgHyZRcJvfdwRBJyclJpPP3uBruiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg+3+M6Xnj3igrcTkZ3Vi7l1JXMdbMR+4SpM3oWUcGbLN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHIvswqsK/2dd7+u/WTquoKaBmcl0a0PUXU3MmMonEcIv19hNac1va+M/uTTjEiL4Sa5jKNmngrjd24l1tyseZI=</c2pa:manifest></metadata></svg>
