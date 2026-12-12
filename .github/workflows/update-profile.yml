@@ -1,9 +1,9 @@
 name: Update profile cards
 
-# Refreshes the contribution graph and the pinned-project cards.
+# Refreshes the contribution graph and the pinned-project cards every 15 minutes.
 on:
   schedule:
-    - cron: "0 */6 * * *"       # every 6 hours
+    - cron: "*/15 * * * *"      # every 15 minutes (GitHub may delay runs a few minutes under load)
   workflow_dispatch:            # Actions tab -> "Update profile cards" -> Run workflow
   push:
     branches: [main]
