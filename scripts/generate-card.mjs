@@ -79,27 +79,6 @@ function render() {
   const t = { tiny: 0.2, who: 1.1, name: 1.5, role: 2.4, school: 3.3, loc: 4.5, contact: 5.3 };
   const card = `M0 0H874L900 26V384H26L0 358Z`;
 
-  // ---------- contact buttons (chamfered) ----------
-  const BY = 330, BH = 32, TY = BY + 21, cw = 7.9, k = 8;
-  const w1 = Math.ceil(44 + PROFILE.linkedin.length * cw);
-  const w2 = Math.ceil(44 + PROFILE.email.length * cw);
-  const x1 = 48, x2 = x1 + w1 + 14;
-  const poly = (x, w) => `${x},${BY} ${x + w - k},${BY} ${x + w},${BY + k} ${x + w},${BY + BH} ${x + k},${BY + BH} ${x},${BY + BH - k}`;
-  const btn = (x, w, icon, label) => `
-    <polygon points="${poly(x, w)}" fill="#07150e" stroke="${C.cyan}" stroke-opacity="0.45" class="btnbox"/>
-    <path d="M${x} ${BY + BH - k}V${BY + BH}H${x + k}" fill="none" stroke="${C.green}" stroke-width="2"/>
-    ${icon}
-    <text x="${x + 36}" y="${TY}" class="btn">${esc(label)}</text>`;
-  const liIcon = (x) => `<rect x="${x + 12}" y="${BY + 8}" width="16" height="16" rx="3" fill="${C.cyan}"/>
-    <text x="${x + 20}" y="${BY + 20.5}" text-anchor="middle" font-size="11" font-weight="800" fill="#04100b">in</text>`;
-  const mailIcon = (x) => `<rect x="${x + 11}" y="${BY + 9.5}" width="18" height="13" rx="2" fill="none" stroke="${C.cyan}" stroke-width="1.6"/>
-    <path d="M${x + 11.8} ${BY + 10.8}L${x + 20} ${BY + 17.5}L${x + 28.2} ${BY + 10.8}" fill="none" stroke="${C.cyan}" stroke-width="1.6" stroke-linejoin="round"/>`;
-  const contact = `<g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="${t.contact}s" dur="0.6s" fill="freeze"/>
-    ${btn(x1, w1, liIcon(x1), PROFILE.linkedin)}
-    ${btn(x2, w2, mailIcon(x2), PROFILE.email)}
-  </g>`;
-
   // ---------- HUD ring text ----------
   const ringTextR = 129;
   const circ = 2 * Math.PI * ringTextR;
@@ -269,12 +248,11 @@ function render() {
 
   <!-- divider -->
   <line x1="48" y1="312" x2="${DIV_END}" y2="312" stroke="url(#divider)"/>
-  ${contact}
 
-  <!-- status line: sits just above the divider, right-aligned to the end of the text column (clear of the HUD) -->
+  <!-- status line, bottom-left under the divider (clear of the HUD) -->
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${t.contact}s" dur="0.6s" fill="freeze"/>
-    <circle class="dot" cx="${Math.round(DIV_END - 29 * 8.3 - 14)}" cy="298" r="4" fill="${C.green}"/>
-    <text x="${DIV_END}" y="302" text-anchor="end" class="tiny"><tspan fill="${C.green}">ONLINE</tspan>  [ CONNECTION SECURE ]</text>
+    <circle class="dot" cx="52" cy="342" r="4" fill="${C.green}"/>
+    <text x="66" y="346" class="tiny"><tspan fill="${C.green}">ONLINE</tspan>  [ CONNECTION SECURE ]</text>
   </g>
 
 
@@ -301,6 +279,28 @@ function render() {
   </g>
   <circle cx="${cx}" cy="${cy}" r="${RA + 1.5}" fill="none" stroke="${C.green}" stroke-opacity="0.85" stroke-width="1.5"/>
   </g>
+</svg>
+`;
+}
+
+// ---------- contact buttons (separate images so each can have its own link) ----------
+function renderButton(kind, label) {
+  const BH = 32, k = 8, PAD = 4, cw = 7.9;
+  const BW = Math.ceil(44 + label.length * cw);
+  const W = BW + PAD * 2, H = BH + PAD * 2;
+  const x = PAD, y = PAD;
+  const poly = `${x},${y} ${x + BW - k},${y} ${x + BW},${y + k} ${x + BW},${y + BH} ${x + k},${y + BH} ${x},${y + BH - k}`;
+  const icon = kind === "linkedin"
+    ? `<rect x="${x + 12}" y="${y + 8}" width="16" height="16" rx="3" fill="${C.cyan}"/>
+    <text x="${x + 20}" y="${y + 20.5}" text-anchor="middle" font-size="11" font-weight="800" fill="#04100b">in</text>`
+    : `<rect x="${x + 11}" y="${y + 9.5}" width="18" height="13" rx="2" fill="none" stroke="${C.cyan}" stroke-width="1.6"/>
+    <path d="M${x + 11.8} ${y + 10.8}L${x + 20} ${y + 17.5}L${x + 28.2} ${y + 10.8}" fill="none" stroke="${C.cyan}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(kind)}: ${esc(label)}">
+  <style>text { font-family: 'SF Mono','Fira Code',Consolas,'Courier New',monospace; } .btn { font-size: 12px; fill: ${C.ink}; letter-spacing: 0.4px; }</style>
+  <polygon points="${poly}" fill="#07150e" stroke="${C.cyan}" stroke-opacity="0.6"/>
+  <path d="M${x} ${y + BH - k}V${y + BH}H${x + k}" fill="none" stroke="${C.green}" stroke-width="2"/>
+  ${icon}
+  <text x="${x + 36}" y="${y + 21}" class="btn">${esc(label)}</text>
 </svg>
 `;
 }
@@ -348,4 +348,6 @@ const write = (name, svg) => fs.writeFileSync(new URL(`../assets/${name}`, impor
 fs.mkdirSync(new URL("../assets/", import.meta.url), { recursive: true });
 write("profile-card.svg", render());
 write("stack-card.svg", renderPanel(STACK, "cat ~/stack.txt", "modules"));
-console.log("Wrote profile and stack cards to assets/  (contributions + projects: scripts/generate-dynamic.mjs)");
+write("contact-linkedin.svg", renderButton("linkedin", PROFILE.linkedin));
+write("contact-email.svg", renderButton("email", PROFILE.email));
+console.log("Wrote profile, stack and contact buttons to assets/  (contributions + projects: scripts/generate-dynamic.mjs)");
