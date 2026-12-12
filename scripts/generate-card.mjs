@@ -319,47 +319,48 @@ function render() {
 `;
 }
 
-// ---------- tech stack card ----------
+// ---------- shared terminal-panel pieces (stack / systems / projects cards) ----------
 const STACK = [
   ["languages", ["Python", "JavaScript", "TypeScript", "Java", "SQL"]],
-  ["frontend", ["React", "HTML/CSS", "Tailwind"]],
-  ["backend", ["Node.js", "Express", "FastAPI"]],
-  ["databases", ["PostgreSQL", "MongoDB"]],
-  ["tools", ["Git", "Docker", "Linux", "GitHub Actions", "VS Code"]],
+  ["frontend", ["React", "Next.js", "Angular", "HTML/CSS", "Tailwind CSS"]],
+  ["backend", ["Node.js", "NestJS", "Express", "FastAPI", "REST APIs"]],
+  ["data", ["PostgreSQL", "MongoDB", "Redis"]],
+  ["infrastructure", ["Docker", "AWS", "Linux", "GitHub Actions"]],
+  ["engineering", ["Git", "VS Code", "Pytest", "Jest", "CI/CD"]],
 ];
 
-function renderStack() {
-  const W = 900, ROW0 = 90, ROWH = 46, CH = 28;
-  const H = ROW0 + STACK.length * ROWH + 64;
-  const card = `M0 0H874L900 26V${H}H26L0 ${H - 26}Z`;
-  const cw = 7.8, k = 7, CX0 = 200;
-  const total = STACK.reduce((n, [, items]) => n + items.length, 0);
+const SYSTEMS = [
+  ["networking", ["TCP/IP", "DNS", "HTTP"]],
+  ["systems", ["Linux", "Concurrency", "Processes"]],
+  ["architecture", ["OOP", "Design Patterns", "System Design"]],
+  ["backend", ["Authentication", "API Design", "Caching"]],
+  ["infrastructure", ["CI/CD", "Containerisation", "Cloud Deployment"]],
+];
 
-  let rows = "";
-  STACK.forEach(([label, items], r) => {
-    const y = ROW0 + r * ROWH;
-    const start = 1.0 + r * 0.7;
-    rows += typed("> " + label, 48, y + 19, "prompt", start, 0.05, 13, 1);
-    let x = CX0, n = 0;
-    for (const item of items) {
-      const w = Math.ceil(34 + [...item].length * cw);
-      const b = (start + 0.45 + n * 0.1).toFixed(2);
-      rows += `
-  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${b}s" dur="0.3s" fill="freeze"/>
+// Add real projects here. `desc` is the one-line comment, `stack` becomes the chips.
+const PROJECTS = [
+  { name: "game-js", desc: "// game built with JavaScript", stack: ["JavaScript"] },
+  { name: "game-haskell", desc: "// game built with Haskell", stack: ["Haskell"] },
+];
+
+const CHIP_W = (t) => Math.ceil(34 + [...t].length * 7.8);
+const chipSvg = (x, y, text, begin) => {
+  const w = CHIP_W(text), k = 7, CH = 28;
+  return {
+    w,
+    svg: `
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${begin}s" dur="0.3s" fill="freeze"/>
     <polygon points="${x},${y} ${x + w - k},${y} ${x + w},${y + k} ${x + w},${y + CH} ${x + k},${y + CH} ${x},${y + CH - k}" fill="#07150e" stroke="${C.green}" stroke-opacity="0.45" class="chip"/>
     <rect x="${x + 11}" y="${y + CH / 2 - 2.5}" width="5" height="5" fill="${C.green}"/>
-    <text x="${x + 23}" y="${y + 18.5}" class="chipt">${esc(item)}</text>
-  </g>`;
-      x += w + 10;
-      n++;
-    }
-  });
+    <text x="${x + 23}" y="${y + 18.5}" class="chipt">${esc(text)}</text>
+  </g>`,
+  };
+};
 
-  const prompt = `root@${USER}:~$`;
-  const promptW = [...prompt].length * (11 * 0.6 + 2);
-  const endT = 1.0 + STACK.length * 0.7 + 0.8;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tech stack: ${esc(STACK.map(([l, i]) => l + ": " + i.join(", ")).join("; "))}">
+function frame({ H, label, body, footer }) {
+  const W = 900;
+  const card = `M0 0H874L900 26V${H}H26L0 ${H - 26}Z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#020806"/><stop offset="0.6" stop-color="#04110b"/><stop offset="1" stop-color="#06170f"/>
@@ -381,6 +382,7 @@ function renderStack() {
       .tiny  { font-size: 11px; letter-spacing: 2px; fill: #4f7a68; }
       .prompt{ font-size: 13px; letter-spacing: 1px; fill: ${C.green}; }
       .head  { font-size: 15px; letter-spacing: 1px; fill: ${C.green}; }
+      .desc  { font-size: 13px; fill: ${C.cyan}; }
       .chipt { font-size: 12px; letter-spacing: 0.4px; fill: ${C.ink}; }
       @keyframes blinkc { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
       @keyframes sweep  { from { transform: translateY(-80px) } to { transform: translateY(${H + 20}px) } }
@@ -417,25 +419,99 @@ function renderStack() {
     <path class="corner" d="M14 38V14H38"/>
     <path class="corner" d="M862 ${H - 14}H886V${H - 38}"/>
   </g>
+${body}
+${footer}
+</svg>
+`;
+}
 
-  ${typed(`root@${USER}:~$ cat ~/stack.txt`, 48, 52, "head", 0.2, 0.04, 15, 1)}
-  ${rows}
-
-  <line x1="48" y1="${H - 62}" x2="852" y2="${H - 62}" stroke="${C.green}" stroke-opacity="0.2"/>
+// bottom prompt + cursor + status, shared by every panel
+function footer(H, endT, statusLeft, statusRight) {
+  const prompt = `root@${USER}:~$`;
+  const promptW = [...prompt].length * (11 * 0.6 + 2);
+  const status = `${statusLeft}  ${statusRight}`;
+  return `  <line x1="48" y1="${H - 62}" x2="852" y2="${H - 62}" stroke="${C.green}" stroke-opacity="0.2"/>
   ${typed(prompt, 48, H - 24, "tiny", endT, 0.04, 11, 2)}
   <g opacity="0"><set attributeName="opacity" to="1" begin="${(endT + 0.7).toFixed(2)}s" fill="freeze"/>
     <rect class="cursor" x="${Math.round(48 + promptW + 6)}" y="${H - 35}" width="9" height="14" fill="${C.green}"/>
   </g>
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${endT}s" dur="0.6s" fill="freeze"/>
-    <circle class="dot" cx="${Math.round(852 - `${total} MODULES  [ LOADED ]`.length * 8.6 - 14)}" cy="${H - 28}" r="4" fill="${C.green}"/>
-    <text x="852" y="${H - 24}" text-anchor="end" class="tiny"><tspan fill="${C.green}">${total} MODULES</tspan>  [ LOADED ]</text>
-  </g>
-</svg>
-`;
+    <circle class="dot" cx="${Math.round(852 - status.length * 8.6 - 14)}" cy="${H - 28}" r="4" fill="${C.green}"/>
+    <text x="852" y="${H - 24}" text-anchor="end" class="tiny"><tspan fill="${C.green}">${statusLeft}</tspan>  ${statusRight}</text>
+  </g>`;
+}
+
+// label + chips rows (tech stack, systems)
+function renderPanel(groups, cmd, unit) {
+  const ROW0 = 90, ROWH = 46, CX0 = 220;
+  const H = ROW0 + groups.length * ROWH + 64;
+  const total = groups.reduce((n, [, items]) => n + items.length, 0);
+  let rows = "";
+  groups.forEach(([label, items], r) => {
+    const y = ROW0 + r * ROWH;
+    const start = 1.0 + r * 0.7;
+    rows += typed("> " + label, 48, y + 19, "prompt", start, 0.05, 13, 1);
+    let x = CX0, n = 0;
+    for (const item of items) {
+      const c = chipSvg(x, y, item, (start + 0.45 + n * 0.1).toFixed(2));
+      rows += c.svg;
+      x += c.w + 10;
+      n++;
+    }
+  });
+  const endT = 1.0 + groups.length * 0.7 + 0.8;
+  return frame({
+    H,
+    label: `${unit}: ${groups.map(([l, i]) => l + ": " + i.join(", ")).join("; ")}`,
+    body: `  ${typed(`root@${USER}:~$ ${cmd}`, 48, 52, "head", 0.2, 0.04, 15, 1)}\n${rows}`,
+    footer: footer(H, endT, `${total} ${unit.toUpperCase()}`, "[ LOADED ]"),
+  });
+}
+
+// projects: name + one-line description + stack chips, then a "more loading" row
+function renderProjects() {
+  const ROW0 = 90, ROWH = 80, CX0 = 220;
+  const H = ROW0 + (PROJECTS.length + 1) * ROWH + 40;
+  let rows = "";
+  PROJECTS.forEach((pr, r) => {
+    const y = ROW0 + r * ROWH;
+    const start = 1.0 + r * 0.9;
+    rows += typed("> " + pr.name, 48, y + 14, "prompt", start, 0.05, 13, 1);
+    rows += typed(pr.desc, CX0, y + 14, "desc", start + 0.5, 0.03, 13);
+    let x = CX0, n = 0;
+    for (const item of pr.stack) {
+      const c = chipSvg(x, y + 26, item, (start + 1.3 + n * 0.1).toFixed(2));
+      rows += c.svg;
+      x += c.w + 10;
+      n++;
+    }
+  });
+  // "more loading" row
+  const ly = ROW0 + PROJECTS.length * ROWH;
+  const ls = 1.0 + PROJECTS.length * 0.9;
+  rows += typed("> next_project", 48, ly + 14, "prompt", ls, 0.05, 13, 1);
+  rows += typed("// in progress, more coming soon", CX0, ly + 14, "desc", ls + 0.6, 0.03, 13);
+  rows += `
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${(ls + 1.6).toFixed(2)}s" dur="0.4s" fill="freeze"/>
+    <rect x="${CX0}" y="${ly + 30}" width="260" height="8" fill="none" stroke="${C.green}" stroke-opacity="0.45"/>
+    <rect x="${CX0 + 1.5}" y="${ly + 31.5}" width="0" height="5" fill="${C.green}" filter="url(#glow)">
+      <animate attributeName="width" values="0;257;257;0" keyTimes="0;0.7;0.9;1" dur="5s" begin="${(ls + 1.6).toFixed(2)}s" repeatCount="indefinite"/>
+    </rect>
+  </g>`;
+  const endT = ls + 2.2;
+  return frame({
+    H,
+    label: `Projects: ${PROJECTS.map((p) => p.name + " (" + p.stack.join(", ") + ")").join("; ")}. More in progress.`,
+    body: `  ${typed(`root@${USER}:~$ ls ~/projects`, 48, 52, "head", 0.2, 0.04, 15, 1)}\n${rows}`,
+    footer: footer(H, endT, `${PROJECTS.length} PROJECTS`, "[ LOADED ]"),
+  });
 }
 
 const out = new URL("../assets/profile-card.svg", import.meta.url);
 fs.mkdirSync(new URL("../assets/", import.meta.url), { recursive: true });
 fs.writeFileSync(out, render());
-fs.writeFileSync(new URL("../assets/stack-card.svg", import.meta.url), renderStack());
-console.log("Wrote assets/profile-card.svg and assets/stack-card.svg");
+const write = (name, svg) => fs.writeFileSync(new URL(`../assets/${name}`, import.meta.url), svg);
+write("stack-card.svg", renderPanel(STACK, "cat ~/stack.txt", "modules"));
+write("systems-card.svg", renderPanel(SYSTEMS, "cat ~/systems.txt", "concepts"));
+write("projects-card.svg", renderProjects());
+console.log("Wrote profile, stack, systems and projects cards to assets/");
