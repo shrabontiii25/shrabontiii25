@@ -1,17 +1,13 @@
-// Generates assets/profile-card.svg from live GitHub data.
-// Usage: node scripts/generate-card.mjs            (needs network, optional GITHUB_TOKEN)
-//        node scripts/generate-card.mjs --offline  (uses fallback numbers)
+// Generates assets/profile-card.svg (animated terminal-style profile card).
+// Usage: node scripts/generate-card.mjs
 import fs from "node:fs";
 
 const USER = process.env.GH_USER || "shrabontiii25";
-const TOKEN = process.env.GITHUB_TOKEN;
-const OFFLINE = process.argv.includes("--offline");
 
 const PROFILE = {
   name: "Shrabonti",
-  hello: "HELLO, WORLD. I'M",
-  tagline: "CS @ Monash University Malaysia",
-  stack: "Cybersecurity  /  Software Engineering  /  Full-Stack",
+  role: "Software Engineer",
+  school: "CS student @ Monash University Malaysia",
   location: "Malaysia",
 };
 
@@ -94,58 +90,23 @@ const PIXELS = [
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-const headers = {
-  "User-Agent": "profile-card-generator",
-  Accept: "application/vnd.github+json",
-  ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
-};
-
-async function gh(url) {
-  const r = await fetch(url, { headers });
-  if (!r.ok) throw new Error(`${url} -> ${r.status}`);
-  return r.json();
+// Typewriter: a clip rect grows in discrete steps (SMIL), revealing the text one character at a time.
+// SMIL runs inside <img>-embedded SVGs on GitHub and is far more reliable than per-character CSS.
+let clipN = 0;
+function typed(str, x, y, cls, start, per, fs, ls = 0, extra = "") {
+  const id = `tw${clipN++}`;
+  const n = [...str].length;
+  const cw = fs * 0.6 + ls; // monospace advance (generous)
+  const vals = Array.from({ length: n + 1 }, (_, i) => Math.ceil(i * cw + (i === n ? 12 : 0))).join(";");
+  return `<clipPath id="${id}"><rect x="${x - 4}" y="${y - fs * 1.1}" width="0" height="${fs * 1.5}">
+      <animate attributeName="width" values="${vals}" calcMode="discrete" begin="${start}s" dur="${(n * per).toFixed(2)}s" fill="freeze"/>
+    </rect></clipPath>
+  <text x="${x}" y="${y}" class="${cls}" clip-path="url(#${id})" ${extra}>${esc(str)}</text>`;
 }
 
-async function loadData() {
-  const fallback = { repos: 11, stars: 0, contributions: 140, followers: 2 };
-  if (OFFLINE) return fallback;
-  try {
-    const user = await gh(`https://api.github.com/users/${USER}`);
-    const repos = await gh(`https://api.github.com/users/${USER}/repos?per_page=100`);
-    const stars = repos.reduce((n, r) => n + (r.stargazers_count || 0), 0);
-
-    let contributions = fallback.contributions;
-    if (TOKEN) {
-      const q = {
-        query: `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions}}}}`,
-        variables: { login: USER },
-      };
-      const r = await fetch("https://api.github.com/graphql", {
-        method: "POST",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify(q),
-      });
-      const j = await r.json();
-      contributions =
-        j?.data?.user?.contributionsCollection?.contributionCalendar?.totalContributions ??
-        contributions;
-    }
-
-    return {
-      repos: user.public_repos,
-      stars,
-      contributions,
-      followers: user.followers,
-    };
-  } catch (e) {
-    console.warn("Falling back to defaults:", e.message);
-    return fallback;
-  }
-}
-
-function render(d) {
-  const W = 900, H = 440;
-  const cx = 735, cy = 190, R = 118;
+function render() {
+  const W = 900, H = 360;
+  const cx = 735, cy = 180, R = 108;
 
   // Monochrome phosphor look: yellow backdrop -> near-black, everything else -> green ramp by brightness.
   const recolor = (hex) => {
@@ -154,9 +115,7 @@ function render(d) {
     if (r > 170 && g > 170 && b < 170) return "0c3a26"; // backdrop
     let l = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
     l = Math.min(1, Math.max(0, (l - 0.05) / 0.55));
-     // stretch contrast
     l = Math.pow(l, 0.9);
-    // dark green -> bright phosphor green, with a hint of cyan in the highlights
     return hx(l * l * 60) + hx(40 + l * 215) + hx(22 + l * 134 + l * l * 20);
   };
 
@@ -165,16 +124,12 @@ function render(d) {
   const rects = [];
   PIXELS.forEach((row, y) =>
     row.forEach((c, x) => {
-      if (c === ".") return;
       rects.push(
         `<rect x="${(ox + x * CELL + 0.15).toFixed(2)}" y="${(oy + y * CELL + 0.15).toFixed(2)}" width="${(CELL - 0.2).toFixed(2)}" height="${(CELL - 0.2).toFixed(2)}" fill="#${recolor(c)}"/>`
       );
     })
   );
-  const avatar = `<circle cx="${cx}" cy="${cy}" r="${R + 2}" fill="#04100b"/>
-  <g clip-path="url(#avclip)">${rects.join("")}</g>`;
 
-  // crosshair ticks around the avatar
   const ticks = [0, 90, 180, 270]
     .map((a) => {
       const rad = (a * Math.PI) / 180;
@@ -184,30 +139,25 @@ function render(d) {
     })
     .join("");
 
-  const stats = [
-    ["REPOSITORIES", d.repos, "#00ff9c"],
-    ["CONTRIBUTIONS", d.contributions, "#22d3ee"],
-  ];
-  const statSvg = stats
-    .map(([label, val, color], i) => {
-      const x = 48 + i * 260;
-      return `
-      <text x="${x}" y="356" class="label"><tspan fill="${color}">[</tspan> ${label} <tspan fill="${color}">]</tspan></text>
-      <text x="${x}" y="398" class="num" fill="${color}" filter="url(#glowText)">${esc(val)}</text>`;
-    })
-    .join("");
+  // Typing timeline (seconds)
+  const t = { tiny: 0.2, who: 1.1, name: 1.5, role: 2.4, school: 3.3, loc: 4.5, status: 5.0 };
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(PROFILE.name)} GitHub profile card">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(PROFILE.name)} - ${esc(PROFILE.role)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#03070a"/>
       <stop offset="1" stop-color="#06150f"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#00ff9c" stop-opacity="0.22"/>
+      <stop offset="0" stop-color="#00ff9c" stop-opacity="0.24"/>
       <stop offset="0.65" stop-color="#22d3ee" stop-opacity="0.06"/>
       <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00ff9c" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#00ff9c" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#00ff9c" stop-opacity="0"/>
+    </linearGradient>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0H0V24" fill="none" stroke="#00ff9c" stroke-opacity="0.045"/>
     </pattern>
@@ -215,6 +165,7 @@ function render(d) {
       <rect width="4" height="1.4" fill="#000" fill-opacity="0.28"/>
     </pattern>
     <clipPath id="avclip"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath>
+    <clipPath id="card"><rect width="${W}" height="${H}" rx="14"/></clipPath>
     <filter id="glowText" x="-20%" y="-40%" width="140%" height="180%">
       <feGaussianBlur stdDeviation="3" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -224,61 +175,86 @@ function render(d) {
       .tiny  { font-size: 11px; letter-spacing: 2px; fill: #4f7a68; }
       .prompt{ font-size: 13px; letter-spacing: 1px; fill: #00ff9c; }
       .name  { font-size: 70px; font-weight: 700; fill: #00ff9c; }
-      .sub   { font-size: 17px; font-weight: 600; fill: #d7fbe9; }
-      .stack { font-size: 13px; fill: #22d3ee; }
+      .role  { font-size: 26px; font-weight: 700; fill: #d7fbe9; letter-spacing: 1px; }
+      .stack { font-size: 14px; fill: #22d3ee; }
       .dim   { font-size: 13px; fill: #5f8a7a; }
-      .label { font-size: 10px; letter-spacing: 3px; fill: #5f8a7a; }
-      .num   { font-size: 34px; font-weight: 700; }
-      @keyframes spin { to { transform: rotate(360deg); } }
+
+
+      @keyframes spin  { to { transform: rotate(360deg); } }
       @keyframes spinr { to { transform: rotate(-360deg); } }
       @keyframes blink { 0%,49% { opacity: 1 } 50%,100% { opacity: 0 } }
-      .ring  { transform-origin: ${cx}px ${cy}px; animation: spin 40s linear infinite; }
-      .ring2 { transform-origin: ${cx}px ${cy}px; animation: spinr 25s linear infinite; }
-      .cursor{ animation: blink 1.1s steps(1) infinite; }
+      @keyframes pulse { 0%,100% { transform: scale(1); opacity: .85 } 50% { transform: scale(1.12); opacity: 1 } }
+      @keyframes sweep { from { transform: translateY(-80px) } to { transform: translateY(${H + 20}px) } }
+      @keyframes glitchA { 0%,92%,100% { opacity: 0; transform: translate(0,0) } 93% { opacity: .85; transform: translate(-4px,0) } 95% { opacity: .85; transform: translate(3px,1px) } 97% { opacity: .6; transform: translate(-2px,-1px) } 98% { opacity: 0 } }
+      @keyframes glitchB { 0%,92%,100% { opacity: 0; transform: translate(0,0) } 93% { opacity: .8; transform: translate(4px,0) } 95% { opacity: .7; transform: translate(-3px,-1px) } 97% { opacity: .5; transform: translate(2px,1px) } 98% { opacity: 0 } }
+      @keyframes flicker { 0%,100% { opacity: 1 } 46% { opacity: 1 } 47% { opacity: .82 } 48% { opacity: 1 } 70% { opacity: 1 } 71% { opacity: .9 } 72% { opacity: 1 } }
+      @keyframes drawin { from { stroke-dashoffset: 160 } to { stroke-dashoffset: 0 } }
+
+      .ring   { transform-origin: ${cx}px ${cy}px; animation: spin 40s linear infinite; }
+      .ring2  { transform-origin: ${cx}px ${cy}px; animation: spinr 22s linear infinite; }
+      .halo   { transform-origin: ${cx}px ${cy}px; animation: pulse 4s ease-in-out infinite; }
+      .cursor { animation: blink 1.1s steps(1) infinite; }
+      .dot    { animation: blink 1.6s steps(1) infinite; }
+      .beam   { animation: sweep 6s linear infinite; }
+      .gA     { fill: #22d3ee; animation: glitchA 7s infinite; animation-delay: 5.5s; opacity: 0; }
+      .gB     { fill: #ff2e63; animation: glitchB 7s infinite; animation-delay: 5.5s; opacity: 0; }
+      .flick  { animation: flicker 5s infinite; }
+      .corner { stroke-dasharray: 160; animation: drawin 1.2s ease-out both; }
     </style>
   </defs>
 
   <rect width="${W}" height="${H}" rx="14" fill="url(#bg)"/>
   <rect width="${W}" height="${H}" rx="14" fill="url(#grid)"/>
   <rect width="${W}" height="${H}" rx="14" fill="url(#scan)" opacity="0.5"/>
+
+  <!-- sweeping scan beam -->
+  <g clip-path="url(#card)"><rect class="beam" x="0" y="0" width="${W}" height="80" fill="url(#beam)"/></g>
+
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" fill="none" stroke="#00ff9c" stroke-opacity="0.25"/>
 
-  <!-- corner brackets -->
+  <!-- corner brackets draw themselves in -->
   <g stroke="#00ff9c" stroke-width="2" fill="none">
-    <path d="M14 38V14H38"/><path d="M${W - 38} 14H${W - 14}V38"/>
-    <path d="M14 ${H - 38}V${H - 14}H38"/><path d="M${W - 38} ${H - 14}H${W - 14}V${H - 38}"/>
+    <path class="corner" d="M14 38V14H38"/><path class="corner" d="M${W - 38} 14H${W - 14}V38"/>
+    <path class="corner" d="M14 ${H - 38}V${H - 14}H38"/><path class="corner" d="M${W - 38} ${H - 14}H${W - 14}V${H - 38}"/>
   </g>
 
-  <text x="48" y="48" class="tiny">root@${esc(USER)}:~$ ./profile</text>
-  <text x="${W - 48}" y="${H - 20}" text-anchor="end" class="tiny">[ CONNECTION SECURE ]</text>
+  ${typed(`root@${USER}:~$ ./profile`, 48, 48, "tiny", t.tiny, 0.03, 11, 2)}
+  ${typed("> whoami", 48, 96, "prompt", t.who, 0.05, 13, 1)}
 
-  <text x="48" y="108" class="prompt">&gt; whoami</text>
-  <text x="46" y="182" class="name" filter="url(#glowText)">${esc(PROFILE.name)}</text>
+  <!-- name with periodic RGB glitch -->
+  <g class="flick">
+    <text x="46" y="170" class="name gA">${esc(PROFILE.name)}</text>
+    <text x="46" y="170" class="name gB">${esc(PROFILE.name)}</text>
+    ${typed(PROFILE.name, 46, 170, "name", t.name, 0.09, 70, 0, 'filter="url(#glowText)"')}
+  </g>
 
-  <text x="48" y="226" class="sub">${esc(PROFILE.tagline)}</text>
-  <text x="48" y="252" class="stack">// ${esc(PROFILE.stack)}</text>
-  <text x="48" y="276" class="dim">// ${esc(PROFILE.location)}</text>
+  ${typed(PROFILE.role, 48, 212, "role", t.role, 0.05, 26, 1)}
+  ${typed("// " + PROFILE.school, 48, 242, "stack", t.school, 0.03, 14)}
+  ${typed("// " + PROFILE.location, 48, 266, "dim", t.loc, 0.04, 13)}
 
-  <text x="48" y="312" class="prompt">$ <tspan class="cursor">█</tspan></text>
+  <line x1="48" y1="296" x2="${W - 48}" y2="296" stroke="#00ff9c" stroke-opacity="0.2"/>
+  <g opacity="0"><set attributeName="opacity" to="1" begin="${t.status}s" fill="freeze"/><circle class="dot" cx="54" cy="327" r="4" fill="#00ff9c"/></g>
+  ${typed("ONLINE", 68, 331, "prompt", t.status, 0.06, 13, 1)}
+  <text x="${W - 48}" y="331" text-anchor="end" class="tiny">[ CONNECTION SECURE ]</text>
 
-  <circle cx="${cx}" cy="${cy}" r="${R + 70}" fill="url(#glow)"/>
+  <!-- avatar -->
+  <circle class="halo" cx="${cx}" cy="${cy}" r="${R + 70}" fill="url(#glow)"/>
   <g class="ring2">
     <circle cx="${cx}" cy="${cy}" r="${R + 14}" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 9" stroke-opacity="0.7"/>
+    <circle cx="${cx + R + 14}" cy="${cy}" r="4.5" fill="#22d3ee" filter="url(#glowText)"/>
   </g>
   <g class="ring">
     <circle cx="${cx}" cy="${cy}" r="${R + 26}" fill="none" stroke="#00ff9c" stroke-width="2" stroke-dasharray="70 30 6 30" stroke-linecap="round"/>
+    <circle cx="${cx - R - 26}" cy="${cy}" r="3.5" fill="#00ff9c" filter="url(#glowText)"/>
   </g>
   ${ticks}
-  ${avatar}
+  <circle cx="${cx}" cy="${cy}" r="${R + 2}" fill="#04100b"/>
+  <g clip-path="url(#avclip)" class="flick">${rects.join("")}</g>
   <circle cx="${cx}" cy="${cy}" r="${R + 2}" fill="none" stroke="#00ff9c" stroke-opacity="0.8" stroke-width="1.5"/>
-
-  <line x1="48" y1="330" x2="${W - 48}" y2="330" stroke="#00ff9c" stroke-opacity="0.2"/>
-  ${statSvg}
 </svg>
 `;
 }
 
-const data = await loadData();
 fs.mkdirSync("assets", { recursive: true });
-fs.writeFileSync("assets/profile-card.svg", render(data));
-console.log("Wrote assets/profile-card.svg", data);
+fs.writeFileSync("assets/profile-card.svg", render());
+console.log("Wrote assets/profile-card.svg");
