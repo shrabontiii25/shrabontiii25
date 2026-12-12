@@ -388,14 +388,15 @@ function projectsHeader(count) {
   });
 }
 
+// Two cards per row, side by side, with no <table> (GitHub draws borders around tables).
 function projectsHtml(repos) {
   if (!repos.length) return `<p align="center"><i>Pin some repositories on your GitHub profile and they will show up here.</i></p>`;
-  const cell = (r) => r
-    ? `    <td width="50%" align="center"><a href="${attr(r.url)}"><img src="./assets/projects/${attr(r.name)}.svg" alt="${attr(r.name + (r.description ? " - " + r.description : ""))}" width="100%" /></a></td>`
-    : `    <td width="50%"></td>`;
+  const img = (r) => `<a href="${attr(r.url)}"><img src="./assets/projects/${attr(r.name)}.svg" alt="${attr(r.name + (r.description ? " - " + r.description : ""))}" width="49%" /></a>`;
   let rows = "";
-  for (let i = 0; i < repos.length; i += 2) rows += `  <tr>\n${cell(repos[i])}\n${cell(repos[i + 1])}\n  </tr>\n`;
-  return `<p align="center">\n  <img src="./assets/projects-header.svg" alt="Projects: pinned repositories" width="900" />\n</p>\n\n<table align="center" width="100%">\n${rows}</table>`;
+  for (let i = 0; i < repos.length; i += 2) {
+    rows += `<p align="center">\n  ${img(repos[i])}\n${repos[i + 1] ? `  ${img(repos[i + 1])}\n` : ""}</p>\n\n`;
+  }
+  return `<p align="center">\n  <img src="./assets/projects-header.svg" alt="Projects: pinned repositories" width="900" />\n</p>\n\n${rows.trimEnd()}`;
 }
 
 function updateReadme(html) {
