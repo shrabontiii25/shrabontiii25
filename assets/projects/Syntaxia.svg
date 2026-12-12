@@ -16,15 +16,7 @@
       .dim   { font-size: 13px; fill: #7fb7a2; }
       .chipt { font-size: 12px; letter-spacing: 0.4px; fill: #d7fbe9; }
       @keyframes sweep  { from { transform: translateY(-80px) } to { transform: translateY(364px) } }
-      @keyframes drawin { from { stroke-dashoffset: 160 } to { stroke-dashoffset: 0 } }
-      @keyframes travel { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -1000 } }
-      @keyframes edgeglow { 0%,100% { stroke-opacity: .35 } 50% { stroke-opacity: .8 } }
       .beam   { animation: sweep 3.5s ease-in-out 0.3s 1 both; }
-      .corner { stroke-dasharray: 160; animation: drawin 1.2s ease-out both; }
-      .edge   { animation: edgeglow 4s ease-in-out infinite; }
-      .runA   { stroke-dasharray: 130 870; animation: travel 8s linear infinite; }
-      .runAt  { stroke-dasharray: 260 740; animation: travel 8s linear infinite; }
-      .chip   { animation: edgeglow 3.5s ease-in-out infinite; }
     </style>
   </defs>
 
@@ -34,9 +26,7 @@
     <rect class="beam" x="0" y="0" width="440" height="80" fill="url(#beam)"/>
   </g>
 
-  <path class="edge" d="M0 0H422L440 18V344H18L0 326Z" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
-  <path class="runAt" d="M0 0H422L440 18V344H18L0 326Z" pathLength="1000" fill="none" stroke="#00ff9c" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
-  <path class="runA" d="M0 0H422L440 18V344H18L0 326Z" pathLength="1000" fill="none" stroke="#00ff9c" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M0 0H422L440 18V344H18L0 326Z" fill="none" stroke="url(#edge)" stroke-opacity="0.6" stroke-width="1.5"/>
   <g stroke="#00ff9c" stroke-width="3" stroke-linecap="round"><path d="M424 1.5L438.5 16"/><path d="M1.5 328L16 342.5"/></g>
   <rect x="26" y="0" width="52" height="3" fill="#00ff9c"/><rect x="362" y="341" width="52" height="3" fill="#00ff9c"/>
 
