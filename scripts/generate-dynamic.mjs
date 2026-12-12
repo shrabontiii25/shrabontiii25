@@ -295,4 +295,139 @@ const star = (cx, cy, r = 6) => {
   });
   return `<polygon points="${pts.join(" ")}" fill="none" stroke="${C.green}" stroke-width="1.3" stroke-linejoin="round"/>`;
 };
-const fork = (x, y) =>
+const fork = (x, y) => `<g fill="none" stroke="${C.green}" stroke-width="1.4" stroke-linecap="round">
+    <circle cx="${x + 3}" cy="${y + 2.5}" r="2"/><circle cx="${x + 9}" cy="${y + 2.5}" r="2"/><circle cx="${x + 6}" cy="${y + 11}" r="2"/>
+    <path d="M${x + 3} ${y + 4.5}V${y + 6}Q${x + 3} ${y + 8} ${x + 6} ${y + 8}Q${x + 9} ${y + 8} ${x + 9} ${y + 6}V${y + 4.5}M${x + 6} ${y + 8}V${y + 9}"/></g>`;
+
+function projectCard(repo, idx, total, thumb) {
+  const W = 440, H = 344, k = 18;
+  const card = `M0 0H${W - k}L${W} ${k}V${H}H${k}L0 ${H - k}Z`;
+  const TX = 16, TY = 46, TW = 408, TH = 190, tk = 10;
+  const tpoly = `${TX},${TY} ${TX + TW - tk},${TY} ${TX + TW},${TY + tk} ${TX + TW},${TY + TH} ${TX + tk},${TY + TH} ${TX},${TY + TH - tk}`;
+  const name = repo.name.length > 32 ? repo.name.slice(0, 31) + "…" : repo.name;
+
+  const desc = wrap(repo.description || "no description yet", 48, 2)
+    .map((l, i) => `<text x="16" y="${262 + i * 18}" class="dim">// ${esc(l)}</text>`).join("\n  ");
+
+  let x = 16, chips = "";
+  const CY = 292;
+  if (repo.primaryLanguage) { const c = chipSvg(x, CY, repo.primaryLanguage.name, "1.4"); chips += c.svg; x += c.w + 10; }
+  const stats = `<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.6s" dur="0.4s" fill="freeze"/>
+    ${star(W - 16 - 8 - 40 - 52, CY + 13.5)}<text x="${W - 16 - 40 - 52 + 6}" y="${CY + 18}" class="chipt">${compact(repo.stargazerCount)}</text>
+    ${fork(W - 16 - 40 + 0, CY + 8)}<text x="${W - 16 - 40 + 18}" y="${CY + 18}" class="chipt">${compact(repo.forkCount)}</text></g>`;
+
+  const image = thumb
+    ? `<image x="${TX}" y="${TY}" width="${TW}" height="${TH}" preserveAspectRatio="xMidYMid slice" href="${thumb}"/>`
+    : placeholder(repo, TX, TY, TW, TH);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${attr(`${repo.name}: ${repo.description || "no description"}`)}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#020806"/><stop offset="0.6" stop-color="#04110b"/><stop offset="1" stop-color="#06170f"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.cyan}" stop-opacity="0"/><stop offset="0.5" stop-color="${C.cyan}" stop-opacity="0.12"/><stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.green}"/><stop offset="0.55" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.blue}"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.6" stop-color="#04110b" stop-opacity="0"/><stop offset="1" stop-color="#04110b" stop-opacity="0.55"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${C.cyan}" stroke-opacity="0.05"/></pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" fill-opacity="0.28"/></pattern>
+    <clipPath id="card"><path d="${card}"/></clipPath>
+    <clipPath id="thumb"><polygon points="${tpoly}"/></clipPath>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      text { font-family: 'SF Mono','Fira Code',Consolas,'Courier New',monospace; }
+      .tiny  { font-size: 11px; letter-spacing: 2px; fill: #4f7a68; }
+      .head  { font-size: 15px; letter-spacing: 1px; fill: ${C.green}; }
+      .dim   { font-size: 13px; fill: #7fb7a2; }
+      .chipt { font-size: 12px; letter-spacing: 0.4px; fill: ${C.ink}; }
+      @keyframes sweep  { from { transform: translateY(-80px) } to { transform: translateY(${H + 20}px) } }
+      .beam   { animation: sweep 3.5s ease-in-out 0.3s 1 both; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="${W}" height="${H}" fill="url(#bg)"/><rect width="${W}" height="${H}" fill="url(#grid)"/>
+    <rect width="${W}" height="${H}" fill="url(#scan)" opacity="0.5"/>
+    <rect class="beam" x="0" y="0" width="${W}" height="80" fill="url(#beam)"/>
+  </g>
+
+  <path d="${card}" fill="none" stroke="url(#edge)" stroke-opacity="0.6" stroke-width="1.5"/>
+  <g stroke="${C.green}" stroke-width="3" stroke-linecap="round"><path d="M${W - k + 2} 1.5L${W - 1.5} ${k - 2}"/><path d="M1.5 ${H - k + 2}L${k - 2} ${H - 1.5}"/></g>
+  <rect x="${k + 8}" y="0" width="52" height="3" fill="${C.green}"/><rect x="${W - k - 60}" y="${H - 3}" width="52" height="3" fill="${C.green}"/>
+
+  ${typed("> " + name, 16, 30, "head", 0.2, 0.04, 15, 1)}
+  <text x="${W - 16}" y="30" text-anchor="end" class="tiny">[ ${String(idx + 1).padStart(2, "0")}/${String(total).padStart(2, "0")} ]</text>
+
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.6s" dur="0.7s" fill="freeze"/>
+    <g clip-path="url(#thumb)">
+      ${image}
+      <rect x="${TX}" y="${TY}" width="${TW}" height="${TH}" fill="url(#scan)" opacity="0.45"/>
+      <rect x="${TX}" y="${TY}" width="${TW}" height="${TH}" fill="url(#fade)"/>
+    </g>
+    <polygon points="${tpoly}" fill="none" stroke="${C.green}" stroke-opacity="0.45" class="chip"/>
+  </g>
+
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.1s" dur="0.5s" fill="freeze"/>
+  ${desc}
+  </g>
+  ${chips}
+  ${stats}
+</svg>
+`;
+}
+
+function projectsHeader(count) {
+  const H = 84;
+  const status = `${count} PINNED  [ SYNCED ]`;
+  return frame({
+    H,
+    label: `Projects: ${count} pinned repositories`,
+    body: `  ${typed(`root@${USER}:~$ ls ~/projects --pinned`, 48, 52, "head", 0.2, 0.04, 15, 1)}
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.6s" dur="0.5s" fill="freeze"/>
+    <circle class="dot" cx="${Math.round(852 - status.length * 8.6 - 14)}" cy="48" r="4" fill="${C.green}"/>
+    <text x="852" y="52" text-anchor="end" class="tiny"><tspan fill="${C.green}">${count} PINNED</tspan>  [ SYNCED ]</text>
+  </g>`,
+    footer: "",
+  });
+}
+
+function projectsHtml(repos) {
+  if (!repos.length) return `<p align="center"><i>Pin some repositories on your GitHub profile and they will show up here.</i></p>`;
+  const cell = (r) => r
+    ? `    <td width="50%" align="center"><a href="${attr(r.url)}"><img src="./assets/projects/${attr(r.name)}.svg" alt="${attr(r.name + (r.description ? " - " + r.description : ""))}" width="100%" /></a></td>`
+    : `    <td width="50%"></td>`;
+  let rows = "";
+  for (let i = 0; i < repos.length; i += 2) rows += `  <tr>\n${cell(repos[i])}\n${cell(repos[i + 1])}\n  </tr>\n`;
+  return `<p align="center">\n  <img src="./assets/projects-header.svg" alt="Projects: pinned repositories" width="900" />\n</p>\n\n<table align="center" width="100%">\n${rows}</table>`;
+}
+
+function updateReadme(html) {
+  const file = new URL("README.md", ROOT);
+  const src = fs.readFileSync(file, "utf8");
+  const re = /<!-- PROJECTS:START -->[\s\S]*?<!-- PROJECTS:END -->/;
+  const block = `<!-- PROJECTS:START -->\n${html}\n<!-- PROJECTS:END -->`;
+  if (re.test(src)) return fs.writeFileSync(file, src.replace(re, () => block));
+  // No markers yet (e.g. an older README): add the section at the end instead of failing.
+  console.warn("README.md has no PROJECTS markers - adding the projects section at the end.");
+  fs.writeFileSync(file, src.replace(/\s*$/, "\n\n") + block + "\n");
+}
+
+// ============================================================================
+//  main
+// ============================================================================
+const demo = process.argv.includes("--demo");
+const { calendar, repos } = demo ? demoData() : await fetchData();
+fs.mkdirSync(asset("projects/"), { recursive: true });
+
+fs.writeFileSync(asset("contributions-card.svg"), renderContributions(calendar));
+console.log(`contributions-card.svg  (${calendar.totalContributions} contributions)`);
+
+const keep = new Set();
+for (const [i, repo] of repos.entries()) {
+  const thumb = await loadThumb(repo);
+  fs.writeFileSync(asset(`projects/${repo.name}.svg`), projectCard(repo, i, repos.length, thumb));
+  keep.add(`${repo.name}.svg`);
+  console.log(`projects/${repo.name}.svg  (${thumb ? "thumbnail" : "placeholder"})`);
+}
+for (const f of fs.readdirSync(asset("projects/"))) if (!keep.has(f)) fs.rmSync(asset(`projects/${f}`)); // un-pinned repos
+
+fs.writeFileSync(asset("projects-header.svg"), projectsHeader(repos.length));
+updateReadme(projectsHtml(repos));
+console.log(`README.md projects block updated (${repos.length} repos)`);
