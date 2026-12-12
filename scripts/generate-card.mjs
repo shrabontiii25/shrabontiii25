@@ -30,8 +30,11 @@ const AVATAR = loadAvatar();
 
 function render() {
   const W = 900, H = 384;
-  const cx = 718, cy = 156;     // HUD centre
-  const HUD_SCALE = 1.0;        // whole ring + avatar; outer ring is 146px, so ~1.0 is the most that fits the 384px card
+  const HUD_SCALE = 1.0;        // whole ring + avatar
+  const R_OUT = 146 * HUD_SCALE; // outermost tick of the HUD
+  const MARGIN = 46;            // gap from the HUD to the card's top, bottom and right edges (all equal)
+  const cx = W - MARGIN - R_OUT, cy = H / 2;   // HUD centre: vertically centred, so top and bottom gaps match
+  const DIV_END = cx - R_OUT - 32;             // text column (divider etc.) stops before the HUD
   const RA = 94;                // avatar radius (FULL image, nothing cropped)
 
   // The source image is 368px with the character inside a circle of radius ~172.
@@ -265,12 +268,13 @@ function render() {
   </g>
 
   <!-- divider -->
-  <line x1="48" y1="312" x2="852" y2="312" stroke="url(#divider)"/>
+  <line x1="48" y1="312" x2="${DIV_END}" y2="312" stroke="url(#divider)"/>
   ${contact}
 
+  <!-- status line: sits just above the divider, right-aligned to the end of the text column (clear of the HUD) -->
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${t.contact}s" dur="0.6s" fill="freeze"/>
-    <circle class="dot" cx="${W - 300}" cy="346" r="4" fill="${C.green}"/>
-    <text x="${W - 48}" y="350" text-anchor="end" class="tiny"><tspan fill="${C.green}">ONLINE</tspan>  [ CONNECTION SECURE ]</text>
+    <circle class="dot" cx="${Math.round(DIV_END - 29 * 8.3 - 14)}" cy="298" r="4" fill="${C.green}"/>
+    <text x="${DIV_END}" y="302" text-anchor="end" class="tiny"><tspan fill="${C.green}">ONLINE</tspan>  [ CONNECTION SECURE ]</text>
   </g>
 
 
