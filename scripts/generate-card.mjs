@@ -66,7 +66,7 @@ function render() {
 
   // Contact buttons (inside the card)
   const BY = 330, BH = 32, TY = BY + 21; // box top, height, text baseline
-  const cw = 7.4;
+  const cw = 7.9; // generous monospace advance so the label never overflows its box
   const w1 = Math.ceil(44 + PROFILE.linkedin.length * cw);
   const w2 = Math.ceil(44 + PROFILE.email.length * cw);
   const x1 = 48, x2 = x1 + w1 + 14;
@@ -121,7 +121,7 @@ function render() {
       .role  { font-size: 26px; font-weight: 700; fill: #d7fbe9; letter-spacing: 1px; }
       .stack { font-size: 14px; fill: #22d3ee; }
       .dim   { font-size: 14px; fill: #7fb7a2; }
-      .btn   { font-size: 12.5px; fill: #d7fbe9; letter-spacing: 0.4px; }
+      .btn   { font-size: 12px; fill: #d7fbe9; letter-spacing: 0.4px; }
 
       @keyframes spin  { to { transform: rotate(360deg); } }
       @keyframes spinr { to { transform: rotate(-360deg); } }
@@ -188,9 +188,8 @@ function render() {
   ${contact}
 
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${t.contact}s" dur="0.6s" fill="freeze"/>
-    <circle class="dot" cx="${W - 255}" cy="346" r="4" fill="#00ff9c"/>
-    <text x="${W - 243}" y="350" class="prompt">ONLINE</text>
-    <text x="${W - 48}" y="350" text-anchor="end" class="tiny">[ CONNECTION SECURE ]</text>
+    <circle class="dot" cx="${W - 300}" cy="346" r="4" fill="#00ff9c"/>
+    <text x="${W - 48}" y="350" text-anchor="end" class="tiny"><tspan fill="#00ff9c">ONLINE</tspan>  [ CONNECTION SECURE ]</text>
   </g>
 
   <!-- avatar -->
