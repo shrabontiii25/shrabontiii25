@@ -319,7 +319,7 @@ function render() {
 `;
 }
 
-// ---------- shared terminal-panel pieces (stack / systems / projects cards) ----------
+// ---------- shared terminal-panel pieces (stack / projects cards) ----------
 const STACK = [
   ["languages", ["Python", "JavaScript", "TypeScript", "Java", "SQL"]],
   ["frontend", ["React", "Next.js", "Angular", "HTML/CSS", "Tailwind CSS"]],
@@ -327,14 +327,6 @@ const STACK = [
   ["data", ["PostgreSQL", "MongoDB", "Redis"]],
   ["infrastructure", ["Docker", "AWS", "Linux", "GitHub Actions"]],
   ["engineering", ["Git", "VS Code", "Pytest", "Jest", "CI/CD"]],
-];
-
-const SYSTEMS = [
-  ["networking", ["TCP/IP", "DNS", "HTTP"]],
-  ["systems", ["Linux", "Concurrency", "Processes"]],
-  ["architecture", ["OOP", "Design Patterns", "System Design"]],
-  ["backend", ["Authentication", "API Design", "Caching"]],
-  ["infrastructure", ["CI/CD", "Containerisation", "Cloud Deployment"]],
 ];
 
 // Add real projects here. `desc` is the one-line comment, `stack` becomes the chips.
@@ -441,7 +433,7 @@ function footer(H, endT, statusLeft, statusRight) {
   </g>`;
 }
 
-// label + chips rows (tech stack, systems)
+// label + chips rows (tech stack)
 function renderPanel(groups, cmd, unit) {
   const ROW0 = 90, ROWH = 46, CX0 = 220;
   const H = ROW0 + groups.length * ROWH + 64;
@@ -512,6 +504,5 @@ fs.mkdirSync(new URL("../assets/", import.meta.url), { recursive: true });
 fs.writeFileSync(out, render());
 const write = (name, svg) => fs.writeFileSync(new URL(`../assets/${name}`, import.meta.url), svg);
 write("stack-card.svg", renderPanel(STACK, "cat ~/stack.txt", "modules"));
-write("systems-card.svg", renderPanel(SYSTEMS, "cat ~/systems.txt", "concepts"));
 write("projects-card.svg", renderProjects());
-console.log("Wrote profile, stack, systems and projects cards to assets/");
+console.log("Wrote profile, stack and projects cards to assets/");
